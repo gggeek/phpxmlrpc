@@ -663,6 +663,7 @@ if ($action) {
 
     <h3>Changelog</h3>
     <ul>
+        <li>2026-12-XX: prevent code injection in generated stub code when using the "Generate stub for method call" action</li>
         <li>2025-10-08: added support for json-rpc 2.0. The debugger now require phpjsonrpc 1.0.0 or later for json-rpc support</li>
         <li>2023-02-11: display in the top row the version of the libraries in use; made the generated code throw instead
             of returning a Response object on error; fixes for the json-rpc debugger</li>

@@ -119,7 +119,7 @@ class XMLParser
         'xmlrpc_reject_invalid_values' => false
     );
 
-    /** @var int */
+    /** @var int supported values: 0 (php), 1 (xmlrpc), -1 (epi) */
     protected $currentReturnType = 1;
 
     /**
@@ -240,6 +240,9 @@ class XMLParser
         // always set this, in case someone tries to disable it via options...
         xml_parser_set_option($parser, XML_OPTION_CASE_FOLDING, 1);
 
+    /// @todo explore interaction of RETURN_EPIVALS with options xmlrpc_null_extension, xmlrpc_return_datetimes and xmlrpc_reject_invalid_values
+    ///       If there are cases which do not make sense, give a warning and reset the options
+
         switch ($returnType) {
             case self::RETURN_PHP:
                 $this->currentReturnType = 0;
@@ -301,11 +304,12 @@ class XMLParser
     }
 
     /**
-     * @param int $returnType
+     * @param int $returnType supported values: 0 (php), 1 (xmlrpc), -1 (epi)
      * @return void
      */
     public function setCurrentReturnType($returnType)
     {
+        /// @todo log an error / throw on unsupported return type (subclasses will have to override this)
         $this->currentReturnType = $returnType;
     }
 
@@ -666,13 +670,15 @@ class XMLParser
                         $this->_xh['value'] = new \DateTime($this->_xh['ac']);
 
                     // the default regex used to validate the date string a few lines above should make this case impossible,
-                    // but one never knows...
+                    // but 1) it validates "feb 30", and 2) it is not mandatory anyway...
                     } catch(\Exception $e) {
                         // what to do? We can not guarantee that a valid date can be created. We return null...
                         if (!$this->handleParsingError('invalid data received in DATETIME value. Error ' .
                             $e->getMessage(), __METHOD__)) {
                             return;
                         }
+                        /// @todo should we use null or a DateTime for the unix epoch?
+                        $this->_xh['value'] = null;
                     }
                 } else {
                     $this->_xh['value'] = $this->_xh['ac'];

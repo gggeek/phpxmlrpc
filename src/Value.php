@@ -335,7 +335,9 @@ class Value implements \Countable, \IteratorAggregate, \ArrayAccess
                         break;
                     case static::$xmlrpcDateTime:
                         if (is_string($val)) {
-                            $rs = "<{$typ}>{$val}</{$typ}>";
+                            // Escape the string, in case it was built from a payload received from an untrusted source
+                            // and xmlrpc parsing is set to lenient mode
+                            $rs = "<{$typ}>" . $this->getCharsetEncoder()->encodeEntities($val, PhpXmlRpc::$xmlrpc_internalencoding, $charsetEncoding) . "</{$typ}>";
                         // DateTimeInterface is not present in php 5.4...
                         } elseif (is_a($val, 'DateTimeInterface') || is_a($val, 'DateTime')) {
                             $rs = "<{$typ}>" . $val->format('Ymd\TH:i:s') . "</{$typ}>";
@@ -343,6 +345,8 @@ class Value implements \Countable, \IteratorAggregate, \ArrayAccess
                             $rs = "<{$typ}>" . date('Ymd\TH:i:s', $val) . "</{$typ}>";
                         } else {
                             // not really a good idea here: but what should we output anyway? left for backward compat...
+                            // A NULL value is atm set when xmlrpc parsing is set to lenient mode, xmlrpc datetimes are
+                            // set to be decoded to php datetimes, and the value was built out of invalid data
                             $rs = "<{$typ}>{$val}</{$typ}>";
                         }
                         break;

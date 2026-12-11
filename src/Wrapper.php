@@ -1020,7 +1020,7 @@ class Wrapper
             $innerCode = '';
             $this_ = 'this->';
         }
-        $innerCode .= "  \$req = new " . static::$namespace . "Request('$methodName');\n";
+        $innerCode .= "  \$req = new " . static::$namespace . "Request('" . str_replace(array("\\", "'"), array("\\\\", "\'"), $methodName) . "');\n";
 
         if ($mDesc != '') {
             // take care that PHP comment is not terminated unwillingly by method description
