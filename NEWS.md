@@ -1,3 +1,8 @@
+## XML-RPC for PHP version 4.11.7 - 2026/12/XX
+
+* fixed: 2 security issues reported by Zachariah Mithani (AploSec)
+
+
 ## XML-RPC for PHP version 4.11.6 - 2026/10/26
 
 * fixed: changes to php 8.4 and 8.5 broke support for having xml-rpc methods declared server-side in the dispatch map
