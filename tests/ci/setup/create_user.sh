@@ -6,6 +6,7 @@ set -e
 
 echo "Creating user account..."
 
+# @todo is `docker` really a good username?
 USERNAME="${1:-docker}"
 USER_ID=2000
 USER_GID=2000
