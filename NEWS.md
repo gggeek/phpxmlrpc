@@ -1,3 +1,11 @@
+## XML-RPC for PHP version 4.11.7 - not yet released
+
+* fixed: remove one warning from `Wrapper::php2XmlrpcType` on php 8.6
+
+* improved: allow building and running the test executor container for users who can run docker via sudo instead
+  of being part of the docker group (WIP, to be improved)
+
+
 ## XML-RPC for PHP version 4.11.6 - 2026/10/26
 
 * fixed: changes to php 8.4 and 8.5 broke support for having xml-rpc methods declared server-side in the dispatch map
