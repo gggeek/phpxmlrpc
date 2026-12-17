@@ -1,6 +1,8 @@
 ## XML-RPC for PHP version 4.11.7 - 2026/12/XX
 
-* fixed: 2 security issues reported by Zachariah Mithani (AploSec)
+* fixed: 3 security issues reported by Zachariah Mithani (AploSec). See details at
+
+* fixed: CI tests on PHP 8.5 and 8.6
 
 
 ## XML-RPC for PHP version 4.11.6 - 2026/10/26
