@@ -211,11 +211,24 @@ install_shivammatur() {
 }
 
 install_ondrej() {
-    echo "Using PHP packages from ondrej/php..."
+    echo "Using PHP packages from packages.sury.org..."
 
-    apt-get install -y language-pack-en-base software-properties-common
-    LC_ALL=en_US.UTF-8 add-apt-repository ppa:ondrej/php
+    #apt-get install -y language-pack-en-base software-properties-common
+    #LC_ALL=en_US.UTF-8 add-apt-repository ppa:ondrej/php
+    apt-get install -y ca-certificates curl
+    curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
+    dpkg -i /tmp/debsuryorg-archive-keyring.deb
+    rm -f /etc/apt/sources.list.d/php.list
+    . /etc/os-release
+    tee /etc/apt/sources.list.d/php.sources > /dev/null <<EOF
+Types: deb
+URIs: https://packages.sury.org/php/
+Suites: ${VERSION_CODENAME}
+Components: main
+Signed-By: /usr/share/keyrings/debsuryorg-archive-keyring.gpg
+EOF
     apt-get update
+    rm /tmp/debsuryorg-archive-keyring.deb
 
     PHP_PACKAGES="php${PHP_VERSION} \
         php${PHP_VERSION}-cli \
@@ -253,8 +266,7 @@ else
         fi
     done
 
-    # @todo move to using ondrej packages for php 8.5 when they become available
-    if [ "${PHP_VERSION}" = 5.3 ] || [ "${PHP_VERSION}" = 5.4 ] || [ "${PHP_VERSION}" = 5.5 ] || [ "${PHP_VERSION}" = 8.5 ] || \
+    if [ "${PHP_VERSION}" = 5.3 ] || [ "${PHP_VERSION}" = 5.4 ] || [ "${PHP_VERSION}" = 5.5 ] || \
         [ "${DEBIAN_VERSION}" = focal ] || [ "${DEBIAN_VERSION}" = bionic ] || [ "${DEBIAN_VERSION}" = xenial ] || [ "${DEBIAN_VERSION}" = trusty ]; then
         install_shivammatur
     else

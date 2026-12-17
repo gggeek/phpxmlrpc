@@ -47,8 +47,10 @@ CONTAINER_USER_UID="${CONTAINER_USER_UID:=$ORIG_UID}"
 CONTAINER_USER_GID="${CONTAINER_USER_GID:=$ORIG_GID}"
 
 if [ "$CONTAINER_USER_UID" != "$ORIG_UID" ] || [ "$CONTAINER_USER_GID" != "$ORIG_GID" ]; then
-    groupmod -g "$CONTAINER_USER_GID" "${USERNAME}"
-    usermod -u "$CONTAINER_USER_UID" -g "$CONTAINER_USER_GID" "${USERNAME}"
+    # If these fail, such as eg. when the CONTAINER_USER is root, the chown lines underneath will still work, leaving
+    # the container in a bad state. Error out!
+    groupmod -g "$CONTAINER_USER_GID" "${USERNAME}" || exit 1
+    usermod -u "$CONTAINER_USER_UID" -g "$CONTAINER_USER_GID" "${USERNAME}" || exit 1
 fi
 if [ "$(stat -c '%u' "${CONTAINER_USER_HOME}")" != "${CONTAINER_USER_UID}" ] || [ "$(stat -c '%g' "${CONTAINER_USER_HOME}")" != "${CONTAINER_USER_GID}" ]; then
     chown "${CONTAINER_USER_UID}":"${CONTAINER_USER_GID}" "${CONTAINER_USER_HOME}"

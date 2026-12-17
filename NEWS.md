@@ -2,7 +2,12 @@
 
 * fixed: 3 security issues reported by Zachariah Mithani (AploSec). See details at
 
+* fixed: remove one warning from `Wrapper::php2XmlrpcType` on php 8.6
+
 * fixed: CI tests on PHP 8.5 and 8.6
+
+* improved: allow building and running the test executor container for users who can run docker via sudo instead
+  of being part of the docker group (WIP, to be improved)
 
 
 ## XML-RPC for PHP version 4.11.6 - 2026/10/26

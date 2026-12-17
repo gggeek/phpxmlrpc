@@ -2,6 +2,9 @@
 
 # @todo rename: this is not based on a vm. Also, the 'ci' folder should really be called 'env' or 'testenv'...
 # @todo support getting the various settings as cli options as well as via env vars (use getopts)
+# @todo make it easy to run this when the current user is not in the `docker` group: the easy workaround of running
+#       `sudo ./test/vm.sh` does not work, as the env vars do not follow trough, forcing usage of commands such as
+#       `sudo --preserve-env=CONTAINER_USER_UID,CONTAINER_USER_GID,PHP_VERSION,UBUNTU_VERSION ./tests/ci/vm.sh`
 
 set -e
 
@@ -27,7 +30,8 @@ CONTAINER_NAME_PREFIX="${CONTAINER_NAME_PREFIX:-phpxmlrpc}"
 CONTAINER_IMAGE_PREFIX="${CONTAINER_IMAGE_PREFIX:-phpxmlrpc_}"
 CONTAINER_USER=docker
 CONTAINER_WORKSPACE_DIR="/home/${CONTAINER_USER}/workspace"
-
+CONTAINER_USER_UID="${CONTAINER_USER_UID:-"$(id -u)"}"
+CONTAINER_USER_GID="${CONTAINER_USER_UID:-"$(id -g)"}"
 IMAGE_NAME="${CONTAINER_NAME_PREFIX}:${UBUNTU_VERSION}-${PHP_VERSION}"
 CONTAINER_NAME="${CONTAINER_IMAGE_PREFIX}${UBUNTU_VERSION}_${PHP_VERSION}"
 
@@ -125,7 +129,8 @@ start() {
             if docker run -d \
                 $PORTMAPPING \
                 --name "${CONTAINER_NAME}" \
-                --env "CONTAINER_USER_UID=$(id -u)" --env "CONTAINER_USER_GID=$(id -g)" \
+                --env "CONTAINER_USER_UID=${CONTAINER_USER_UID}" \
+                --env "CONTAINER_USER_GID=${CONTAINER_USER_GID}" \
                 --env "TESTS_ROOT_DIR=${CONTAINER_WORKSPACE_DIR}" \
                 --env "INSTALL_ON_START=${CONTAINER_INSTALL_ON_START}" \
                 --env HTTPSERVER=localhost \

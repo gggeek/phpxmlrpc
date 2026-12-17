@@ -84,7 +84,7 @@ class Wrapper
             default:
                 if (class_exists($phpType)) {
                     // DateTimeInterface is not present in php 5.4...
-                    if (is_a($phpType, 'DateTimeInterface') || is_a($phpType, 'DateTime')) {
+                    if (is_a($phpType, 'DateTimeInterface', true) || is_a($phpType, 'DateTime', true)) {
                         return Value::$xmlrpcDateTime;
                     }
                     return Value::$xmlrpcStruct;
