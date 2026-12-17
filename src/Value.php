@@ -365,12 +365,12 @@ class Value implements \Countable, \IteratorAggregate, \ArrayAccess
                 break;
             case 3:
                 // struct
+                $charsetEncoder = $this->getCharsetEncoder();
                 if ($this->_php_class) {
-                    $rs = '<struct php_class="' . $this->_php_class . "\">\n";
+                    $rs = '<struct php_class="' . $charsetEncoder->encodeEntities($this->_php_class, PhpXmlRpc::$xmlrpc_internalencoding, $charsetEncoding) . "\">\n";
                 } else {
                     $rs = "<struct>\n";
                 }
-                $charsetEncoder = $this->getCharsetEncoder();
                 /** @var Value $val2 */
                 foreach ($val as $key2 => $val2) {
                     $rs .= '<member><name>' . $charsetEncoder->encodeEntities($key2, PhpXmlRpc::$xmlrpc_internalencoding, $charsetEncoding) . "</name>\n";
