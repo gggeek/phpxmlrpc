@@ -1,6 +1,6 @@
-## XML-RPC for PHP version 4.11.7 - 2026/12/XX
+## XML-RPC for PHP version 4.11.7 - 2026/12/18
 
-* fixed: 3 security issues reported by Zachariah Mithani (AploSec). See details at
+* fixed: 3 security issues reported by Zachariah Mithani (AploSec). See details at https://github.com/gggeek/phpxmlrpc/security/advisories
 
 * fixed: remove one warning from `Wrapper::php2XmlrpcType` on php 8.6
 
