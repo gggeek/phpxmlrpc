@@ -118,7 +118,7 @@ class PhpXmlRpc
     /**
      * @var string
      */
-    public static $xmlrpcVersion = "4.11.7";
+    public static $xmlrpcVersion = "4.11.8";
 
     /**
      * @var int

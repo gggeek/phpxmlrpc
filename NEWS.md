@@ -1,3 +1,8 @@
+## XML-RPC for PHP version 4.11.8 - 2026/12/23
+
+* fixed: 1 security issue reported by Carfeii. See details at https://github.com/gggeek/phpxmlrpc/security/advisories
+
+
 ## XML-RPC for PHP version 4.11.7 - 2026/12/18
 
 * fixed: 3 security issues reported by Zachariah Mithani (AploSec). See details at https://github.com/gggeek/phpxmlrpc/security/advisories
