@@ -1,6 +1,12 @@
 ## XML-RPC for PHP version 4.11.8 - 2026/12/23
 
-* fixed: 1 security issue reported by Carfeii. See details at https://github.com/gggeek/phpxmlrpc/security/advisories
+* fixed: 1 security issue reported by Carfeii.
+
+* fixed: 1 security issue reported by adityasunny06help-coder .
+
+See details at https://github.com/gggeek/phpxmlrpc/security/advisories
+
+* improved: default local test env to php 8.3 on ubuntu noble
 
 
 ## XML-RPC for PHP version 4.11.7 - 2026/12/18
