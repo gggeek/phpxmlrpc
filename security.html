@@ -30,9 +30,19 @@ Security |
     </p>
 
     <div class="incident">
+        <h3>Security issues fixed: December 2026</h3>
+
+        <h4>Fixed code injection in the Wrapper API via usage of a malevolent `$methodName` argument (see <a href="https://github.com/gggeek/phpxmlrpc/security/advisories/GHSA-6mvh-rhx6-3rpp">advisory</a>)</h4>
+        <h4>Fixed XML injection on received value re-serialisation for dateTime.iso8601 elements (see <a href="https://github.com/gggeek/phpxmlrpc/security/advisories/GHSA-x998-89h6-6r5h">advisory</a>)</h4>
+        <h4>Fixed XML injection on received value re-serialisation for struct elements with php_class attribute (see <a href="https://github.com/gggeek/phpxmlrpc/security/advisories/GHSA-gqqp-mf34-7q4g">advisory</a>)</h4>
+        <h4>Fixed code injection in the Wrapper API via server-supplied method signature types when `return_source` is used (see <a href="https://github.com/gggeek/phpxmlrpc/security/advisories/GHSA-fcqg-mxvm-h8v9">advisory</a>)</h4>
+        <h4>Fixed XML injection on received fault response re-serialisation via non-integer faultCode (<a href="https://github.com/gggeek/phpxmlrpc/security/advisories/GHSA-m82q-cxr9-3wvm">see advisory</a>)</h4>
+    </div>
+
+    <div class="incident">
         <h3>Security issues fixed: December 2022</h3>
 
-        <h4>Hardened the debugger against a possible XSS injection</h4>
+        <h4>Hardened the debugger against a possible XSS injection (<a href="https://github.com/gggeek/phpxmlrpc/security/advisories/GHSA-pxqj-xrv5-qvjf">see advisory</a>)</h4>
     </div>
 
     <div class="incident">
@@ -308,7 +318,7 @@ if/else removed, such that there is zero chance for this type of exploit.
     <!--<a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Fgggeek.github.io%2Fphpxmlrpc%2Fsecurity.html"><img
         src="https://www.w3.org/Icons/valid-xhtml10" height="31" width="88"
         alt="Valid XHTML 5"></a><br>-->
-    Page last updated: 2022/12/23
+    Page last updated: 2026/12/25
 
 </div>
 </body>
