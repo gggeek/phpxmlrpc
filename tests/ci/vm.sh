@@ -11,10 +11,11 @@ set -e
 ACTION="${1}"
 
 # Valid values: 'default', 5.4 .. 5.6, 7.0 .. 7.4, 8.0 .. 8.5
+# Default php versions in ubuntu: xenial/7.0, bionic/7.2, focal/7.4,jammy/8.1, noble/8.3, resolute/8.5
 export PHP_VERSION=${PHP_VERSION:-default}
 # Valid values: precise (12), trusty (14), xenial (16), bionic (18), focal (20), jammy (22), noble (24), resolute (26)
 # For end of support dates, see: https://wiki.ubuntu.com/Releases
-export UBUNTU_VERSION=${UBUNTU_VERSION:-jammy}
+export UBUNTU_VERSION=${UBUNTU_VERSION:-noble}
 
 HTTPSVERIFYHOST="${HTTPSVERIFYHOST:-0}"
 HTTPSIGNOREPEER="${HTTPSIGNOREPEER:-1}"
