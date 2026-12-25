@@ -178,7 +178,7 @@ class Response
         if ($this->errno) {
             // Let non-ASCII response messages be tolerated by clients by xml-encoding non ascii chars
             $result .= "<fault>\n" .
-                "<value>\n<struct><member><name>faultCode</name>\n<value><int>" . $this->errno .
+                "<value>\n<struct><member><name>faultCode</name>\n<value><int>" . $this->getCharsetEncoder()->encodeEntities($this->errno, PhpXmlRpc::$xmlrpc_internalencoding, $charsetEncoding) .
                 "</int></value>\n</member>\n<member>\n<name>faultString</name>\n<value><string>" .
                 $this->getCharsetEncoder()->encodeEntities($this->errstr, PhpXmlRpc::$xmlrpc_internalencoding, $charsetEncoding) .
                 "</string></value>\n</member>\n</struct>\n</value>\n</fault>";
