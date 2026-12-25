@@ -45,7 +45,7 @@
 <li>Fully automated or fully manual, fine-grained encoding and decoding from PHP values to xml-rpc</li>
 <li>Support for UTF8, Latin-1 and ASCII character encodings. With the PHP mbstring extension enabled, even more character
     sets are supported</li>
-<li>Support for http features including compression of both requests and responses, cookies, proxies, basic and digest auth,
+<li>Support for HTTP features including compression of both requests and responses, cookies, proxies, basic and digest auth,
     ntlm auth, https, http2, keepalives (some only with the PHP cURL extension)</li>
 <li>Support for `system.listMethods`, `system.methodHelp`, `system.multicall` and `system.getCapabilities` methods</li>
 <li>Support for the `&lt;NIL/&gt;` and `&lt;EX:NIL/&gt;` extensions to xml-rpc</li>
@@ -68,7 +68,7 @@
 <p>The library has been designed with goals of flexibility and backward compatibility. As such, it supports a wide range
     of PHP installs. Note that not all features of the lib are available in every configuration.</p>
 <ul>
-<li>PHP 5.4.0 or later; 7.4 or later recommended</li>
+<li>PHP 5.4.0 or later; 8.2 or later recommended</li>
 <li>the PHP "curl" extension is needed if you wish to use HTTPS, HTTP 1.1 or HTTP2 to communicate with remote servers or
     to use NTLM/Digest authentication</li>
 <li>the PHP "mbstring" extension is needed to allow reception of requests/responses in character sets other than ASCII,
@@ -79,7 +79,7 @@
 
 <h2><a id="download">Download</a></h2>
 <p>For the latest release, check out the <a href="https://github.com/gggeek/phpxmlrpc/releases">Releases page</a> on GitHub.</p>
-<p><b>NB: there are a security-related fixes in releases 4.9.1 and 4.9.2, please upgrade to 4.9.2 or later ASAP!</b></p>
+<p><b>NB: there are a security-related fixes in releases 4.9.1, 4.9.2, 4.11.7 and 4.11.8, please upgrade to 4.11.8 or later ASAP!</b></p>
 <p>Ancient releases (older than version 2.2.2) are still available for historical purposes at
     <a href="https://sourceforge.net/projects/phpxmlrpc/files/phpxmlrpc/">SourceForge</a></p>
 
@@ -89,6 +89,10 @@
 <h2><a id="news">News</a></h2>
 <p>The latest stable release is version <a href="https://github.com/gggeek/phpxmlrpc/releases/tag/4.11.8"><span class="evidence">4.11.8</span></a>
     released on Dec. 25, 2026 (<a href="https://github.com/gggeek/phpxmlrpc/releases/tag/4.11.8">Release notes</a>)</p>
+
+<h4>12/11/2025</h4>
+<p>Moved the online debugger and demo server from gggeek.altervista.org totanoconsulting.com</p>
+
 <h4>7/1/2023</h4>
 <p>The user manual has finally been updated to cover modern usage of the library. The PDF version is now available for
     download from this site. The API docs have been regenerated with more detailed type information.</p>
@@ -140,7 +144,7 @@ anyone who does not have a PHP installation set up. Available at <a href="https:
 
 <h2><a id="debugger">Online xml-rpc debugger</a></h2>
 <p>A demo xml-rpc debugger application, built on top of this library, is active at the address
-    <a href="https://tanoconsulting.com/sw/xmlrpc/debugger/">https://gggeek.altervista.org/sw/xmlrpc/debugger/</a>.<br/>
+    <a href="https://tanoconsulting.com/sw/xmlrpc/debugger/">https://tanoconsulting.com/sw/xmlrpc/debugger/</a>.<br/>
     You can use the debugger to e.g. query the demo server, or debug your own personal xml-rpc server, if it is accessible
     on the net.<br/>
     If your xml-rpc server is not accessible from the internet, we recommend using the <a href="https://github.com/gggeek/phpxmlrpc-debugger/pkgs/container/phpxmlrpc-debugger">Container version</a>
